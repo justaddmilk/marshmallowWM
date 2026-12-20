@@ -6,42 +6,12 @@ This version keeps the original working window-management and input code, with
 Gelatin added as a separate in-process compositor. Gelatin does not replace the
 WM's pointer grabs, click replay, move/resize handling, or key handling.
 
-## Dependencies (Arch Linux)
+## Dependencies  
 
-```sh
-sudo pacman -S --needed base-devel pkgconf libxcb xcb-util-keysyms \
-  xorg-server-xephyr xterm
-```
+base-devel pkgconf libxcb xcb-util-keysyms xorg-server-xephyr xterm
 
-## Build
 
-```sh
-make clean
-make
-```
-
-## Test in Xephyr
-
-Start a nested X server:
-
-```sh
-Xephyr :99 -screen 1280x800 -ac -noreset
-```
-
-In another terminal, launch the WM:
-
-```sh
-DISPLAY=:99 ./marshmallowwm
-```
-
-Then open test windows from another terminal:
-
-```sh
-DISPLAY=:99 xterm
-DISPLAY=:99 xterm
-```
-
-Default controls:
+## Default controls:
 
 - Super + left-drag: move a window
 - Super + right-drag: resize a window
