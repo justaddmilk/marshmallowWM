@@ -19,7 +19,6 @@
 #define WORKSPACE_COUNT 9
 #define MAX_AUTOSTART 32
 #define MAX_AUTOSTART_COMMAND 512
-#define CONFIG_PATH_SUFFIX "/.config/marshmallowwm/marshmallowwm.conf"
 
 typedef struct {
     xcb_window_t window;
@@ -237,14 +236,41 @@ static void add_default_keybind(xcb_keysym_t sym, uint16_t modifiers, Action act
 }
 
 static void load_config(void) {
+    const char *config_home = getenv("XDG_CONFIG_HOME");
     const char *home = getenv("HOME");
-    if (!home) return;
-    size_t n = strlen(home) + strlen(CONFIG_PATH_SUFFIX) + 1;
-    char *path = malloc(n);
-    if (!path) return;
-    snprintf(path, n, "%s%s", home, CONFIG_PATH_SUFFIX);
-    FILE *file = fopen(path, "r");
-    free(path);
+    const char *suffix = "/marshmallowwm/marshmallowwm.conf";
+    FILE *file = NULL;
+    char *path = NULL;
+
+    /* Try the explicitly configured XDG directory first. */
+    if (config_home && *config_home) {
+        size_t n = strlen(config_home) + strlen(suffix) + 1;
+        path = malloc(n);
+        if (path) {
+            snprintf(path, n, "%s%s", config_home, suffix);
+            file = fopen(path, "r");
+            free(path);
+            path = NULL;
+        }
+    }
+
+    /* Then try the conventional per-user configuration directory. */
+    if (!file && home && *home) {
+        const char *home_suffix = "/.config/marshmallowwm/marshmallowwm.conf";
+        size_t n = strlen(home) + strlen(home_suffix) + 1;
+        path = malloc(n);
+        if (path) {
+            snprintf(path, n, "%s%s", home, home_suffix);
+            file = fopen(path, "r");
+            free(path);
+            path = NULL;
+        }
+    }
+
+    /* Finally, use the distribution-wide default configuration. */
+    if (!file)
+        file = fopen("/etc/xdg/marshmallowwm/marshmallowwm.conf", "r");
+
     if (!file) return;
 
     char *line = NULL;
