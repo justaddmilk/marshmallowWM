@@ -8,40 +8,11 @@ WM's pointer grabs, click replay, move/resize handling, or key handling.
 
 ## Dependencies (Arch Linux)
 
-```sh
 sudo pacman -S --needed base-devel pkgconf libxcb xcb-util-keysyms \
   xorg-server-xephyr xterm
-```
 
-## Build
 
-```sh
-make clean
-make
-```
-
-## Test in Xephyr
-
-Start a nested X server:
-
-```sh
-Xephyr :99 -screen 1280x800 -ac -noreset
-```
-
-In another terminal, launch the WM:
-
-```sh
-DISPLAY=:99 ./marshmallowwm
-```
-
-Then open test windows from another terminal:
-
-```sh
-DISPLAY=:99 xterm
-DISPLAY=:99 xterm
-```
-
-Default controls:
+## Default controls:
 
 - Super + left-drag: move a window
 - Super + right-drag: resize a window
@@ -70,12 +41,6 @@ For example, to open Rofi with Super + R:
 
 ```ini
 keybind = Super+r exec rofi -show drun
-```
-
-Install the binary and the SDDM X11 session entry with:
-
-```sh
-sudo make install PREFIX=/usr
 ```
 
 To disable Gelatin while keeping the original WM input implementation, add
