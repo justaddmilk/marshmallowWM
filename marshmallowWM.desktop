@@ -1,7 +1,0 @@
-[Desktop Entry]
-Name=marshmallowWM
-Comment=A lightweight floating X11 window manager
-Type=Application
-Exec=/usr/bin/marshmallowwm
-TryExec=/usr/bin/marshmallowwm
-DesktopNames=marshmallowWM;
